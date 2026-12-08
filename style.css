@@ -41,7 +41,7 @@
   --leading-prose: 1.65;
   --sidebar-width: 18.75rem;
   --gap: 3rem;
-  --date-col-width: 5.5rem;
+  --date-col-width: 7.5rem;
   --date-gap: 1.5rem;
   --line-gap: 1.75rem;
   --timeline-indent: calc(var(--date-col-width) + var(--date-gap) + var(--line-gap));
@@ -133,15 +133,7 @@ a:hover {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
-}
-
-.hero-title {
-  font-size: var(--text-label);
-  font-weight: 600;
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
-  opacity: 0.7;
-  margin: 0.3rem 0 1rem;
+  margin-bottom: 0.45rem;
 }
 
 .hero-summary {
@@ -168,7 +160,13 @@ a:hover {
   height: 4.25rem;
   object-fit: contain;
   filter: grayscale(100%) invert(1);
-  margin-top: 1.5rem;
+  margin-top: 1.1875rem;
+}
+
+/* Contact heading sits a little further from its list than other sidebar headings,
+   so the hero's three vertical gaps (name -> summary, heading -> list, list -> badge) read as one */
+.hero-contact .sidebar-heading {
+  margin-bottom: 1.3125rem;
 }
 
 /* ── Section ──────────────────────────────────────── */
@@ -420,11 +418,8 @@ a:hover {
 }
 
 .skill-group-header {
-  font-family: var(--font-serif);
-  font-size: var(--text-title);
-  line-height: 1.6rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: 0.75rem;
+  font-weight: 600;
   cursor: pointer;
   padding: 0.3rem 0;
   display: flex;
@@ -499,7 +494,7 @@ a:hover {
   }
 
   .section {
-    --date-col-width: 3.5rem;
+    --date-col-width: 4rem;
     --date-gap: 0.75rem;
   }
 
