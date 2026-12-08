@@ -493,21 +493,50 @@ a:hover {
     padding: 1rem;
   }
 
+  /* No date gutter on narrow screens: the line moves to the left edge and each date
+     sits on its own line above the company name, giving the text the full width */
   .section {
-    --date-col-width: 4rem;
+    --date-col-width: 0rem;
     --date-gap: 0.75rem;
+    --line-gap: 1.25rem;
+    /* must be restated here: a var() defined on :root is resolved there, so it ignores the overrides above */
+    --timeline-indent: calc(var(--date-col-width) + var(--date-gap) + var(--line-gap));
   }
 
+  .job-meta {
+    position: static;
+    width: auto;
+    text-align: left;
+    margin-bottom: 0.15rem;
+  }
+
+  /* Stacked layout: the desktop column gap would pile onto the sidebar's own spacing */
   .page {
     grid-template-columns: 1fr;
+    row-gap: 0;
   }
 
+  /* Divider gets 2rem on each side: 1rem padding + the last skill group's 1rem margin above it */
   .sidebar {
     position: static;
     order: -1;
     border-bottom: 1px solid var(--accent);
-    padding-bottom: 2rem;
+    padding-bottom: 1rem;
     margin-bottom: 2rem;
+  }
+
+  .sidebar-section:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Dates now sit above the company name, so the heading needs less room before them
+     the connector to the first dot shrinks to match */
+  .section-heading {
+    margin-bottom: 1rem;
+  }
+
+  .timeline-connector {
+    height: calc(1rem + 1.13rem);
   }
 
   .hero {
