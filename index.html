@@ -20,13 +20,7 @@
       <div class="hero-text animate-in">
         <h1>Johan Klenner</h1>
         <p class="hero-summary">
-          Security specialist working across Microsoft Sentinel, Defender XDR, Entra ID and Intune in enterprise
-          environments delivered as a 24/7 managed SOC service. Experienced across the detection lifecycle, log ingestion,
-          detection tuning, threat hunting, and incident response from triage to root-cause resolution. Strong identity 
-          foundation from large-scale IAM/IGA implementations, including operating an Omada and MIM platform
-          covering more than 30,000 identities. Skilled at translating risk into clear, actionable direction
-          for both engineers and executives. BSc in Computer and Systems Sciences with a specialization in
-          information security. CISSP Associate.
+          IT-security specialist focused on detection and response. Technical security advisor for 8+ enterprise tenants in a 24/7 managed SOC, with day-to-day work in Microsoft Sentinel and Defender XDR: log source onboarding, detection development and tuning, incident triage and investigation, and advising customers on security posture and priorities. Strong identity foundation from large-scale IAM/IGA environments, including operating an Omada and MIM platform covering more than 30,000 identities. Skilled at translating risk into clear, actionable direction for both engineers and executives. BSc in Computer and Systems Sciences with a specialization in information security. CISSP Associate.
         </p>
       </div>
       <div class="hero-contact animate-in">
@@ -45,6 +39,21 @@
             <a href="assets/johan-klenner-resume.pdf" download="Johan Klenner - Resume.pdf">Download as PDF</a>
           </li>
         </ul>
+        <!-- Recolours the ISC2 badge in the hero green: frame, text and circle become green, the ISC2 letters
+             (near-white in the source) black. The green comes from --green, so it follows the stylesheet. -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+          <filter id="badge-mono" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0" />
+              <feFuncG type="table" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0" />
+              <feFuncB type="table" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0" />
+            </feComponentTransfer>
+            <feFlood style="flood-color: var(--green)" result="tint" />
+            <feBlend in2="tint" mode="multiply" />
+            <feComposite in2="SourceGraphic" operator="in" />
+          </filter>
+        </svg>
         <a href="https://www.credly.com/badges/afe12680-e7c2-471b-9a55-94923f70430d/public_url" target="_blank" rel="noopener" class="hero-contact-badge-link">
           <img src="assets/isc2-badge.png" alt="Associate of ISC2 badge" class="hero-contact-badge" />
         </a>
@@ -324,6 +333,13 @@
         if (el.closest('main')) el.style.transitionDelay = `${i * 0.03}s`;
         observer.observe(el);
       });
+
+      // Halftone print-in for the headshot (see .printing in style.css)
+      const photo = document.querySelector('.hero-photo');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        photo.classList.add('printing');
+        photo.addEventListener('animationend', () => photo.classList.remove('printing'), { once: true });
+      }
     });
 
     document.addEventListener('alpine:init', () => {

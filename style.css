@@ -112,14 +112,15 @@ a:hover {
   clip-path: inset(-100vmax -100vmax 0 -100vmax);
 }
 
+/* Full uncropped drawing; its dark jacket fades out at the bottom into the black hero */
 .hero-photo {
-  width: 6.5rem;
-  height: 6.5rem;
-  border-radius: 50%;
+  width: 8rem;
+  height: auto;
+  aspect-ratio: 912 / 1168;
   object-fit: cover;
   flex-shrink: 0;
-  padding: 2px;
-  background: var(--fg);
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
 }
 
 .hero-text {
@@ -546,8 +547,7 @@ a:hover {
   }
 
   .hero-photo {
-    width: 5rem;
-    height: 5rem;
+    width: 6rem;
   }
 
   .hero-contact {
