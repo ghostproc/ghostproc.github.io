@@ -1,0 +1,588 @@
+/* Self-hosted latin subsets of the Google Fonts variable fonts (SIL Open Font License) */
+@font-face {
+  font-family: 'Inter';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('assets/fonts/inter-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('assets/fonts/newsreader-latin.woff2') format('woff2');
+}
+
+/* Georgia scaled to Newsreader's width: the first frame lays out in it before the web font arrives,
+   and matching line breaks keep the hero band at its final height */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Georgia');
+  size-adjust: 95%;
+}
+
+:root {
+  --bg: #FBFBF9;
+  --fg: #000000;
+  --accent: #ECECE7;
+  /* Typefaces by hierarchy, not by content type:
+     Serif (Newsreader): display name, item titles (employers, schools, skill groups), prose.
+     Sans (Inter): section labels, sub-labels, roles, lists, dates, UI. */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Newsreader', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
+  /* Type scale (16px root): 42 / 18 / 16 / 13 / 12 / 11 */
+  --text-display: 2.625rem; /* name */
+  --text-title: 1.125rem;   /* item titles, serif 500 */
+  --text-body: 1rem;        /* serif prose */
+  --text-ui: 0.8125rem;     /* sans: roles, sub-labels, lists, contact links */
+  --text-label: 0.75rem;    /* sans caps: section headings, hero title */
+  --text-meta: 0.6875rem;   /* sans: dates, contact labels */
+  --tracking-caps: 0.14em;
+  --leading-prose: 1.65;
+  --sidebar-width: 18.75rem;
+  --gap: 3rem;
+  --date-col-width: 7.5rem;
+  --date-gap: 1.5rem;
+  --line-gap: 1.75rem;
+  --timeline-indent: calc(var(--date-col-width) + var(--date-gap) + var(--line-gap));
+  --timeline-width: 3px;
+  --dot-size: 7px;
+  --node-gap: 1.5rem;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  padding: 2rem;
+}
+
+a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  opacity: 0.65;
+}
+
+.page-wrapper {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: 1fr var(--sidebar-width);
+  gap: var(--gap);
+}
+
+.sidebar {
+  position: sticky;
+  top: 2rem;
+  height: fit-content;
+}
+
+/* ── Hero ─────────────────────────────────────────── */
+.hero {
+  --bg: #000000;
+  --fg: #FBFBF9;
+  --accent: rgba(251, 251, 249, 0.15);
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  padding-bottom: 2.5rem;
+  color: var(--fg);
+  background: var(--bg);
+  box-shadow: 0 0 0 100vmax var(--bg);
+  clip-path: inset(-100vmax -100vmax 0 -100vmax);
+}
+
+/* Full uncropped drawing; its dark jacket fades out at the bottom into the black hero */
+.hero-photo {
+  width: 8rem;
+  height: auto;
+  aspect-ratio: 912 / 1168;
+  object-fit: cover;
+  flex-shrink: 0;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+.hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-text h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.45rem;
+}
+
+.hero-summary {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--leading-prose);
+  max-width: 36em;
+  opacity: 0.9;
+}
+
+.hero-contact {
+  flex-shrink: 0;
+  width: var(--sidebar-width);
+  margin-left: auto;
+}
+
+.hero-contact-badge-link {
+  display: inline-block;
+}
+
+.hero-contact-badge {
+  display: block;
+  width: 4.25rem;
+  height: 4.25rem;
+  object-fit: contain;
+  filter: grayscale(100%) invert(1);
+  margin-top: 1.1875rem;
+}
+
+/* Contact heading sits a little further from its list than other sidebar headings,
+   so the hero's three vertical gaps (name -> summary, heading -> list, list -> badge) read as one */
+.hero-contact .sidebar-heading {
+  margin-bottom: 1.3125rem;
+}
+
+/* ── Section ──────────────────────────────────────── */
+.section {
+  position: relative;
+}
+
+.timeline-connector {
+  position: absolute;
+  left: calc(var(--timeline-indent) - var(--line-gap));
+  top: 0.56rem;
+  width: var(--timeline-width);
+  /* heading line-box (1.12rem) + gap + first dot offset (0.57) - own top (0.56) */
+  height: calc(var(--node-gap) + 1.13rem);
+  background: var(--fg);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--text-label);
+  line-height: 1.12rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  margin-bottom: var(--node-gap);
+  padding-left: var(--timeline-indent);
+}
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--fg);
+  flex-shrink: 0;
+}
+
+.section-heading .icon-badge {
+  position: absolute;
+  top: -0.24rem;
+  left: calc(var(--timeline-indent) - var(--line-gap) + (var(--timeline-width) / 2) - 0.8rem);
+}
+
+.icon-glyph {
+  display: block;
+  width: 0.85rem;
+  height: 0.85rem;
+  background-color: var(--bg);
+  mask-image: var(--icon-url);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+/* ── Timeline ─────────────────────────────────────── */
+.timeline {
+  position: relative;
+  padding-left: var(--timeline-indent);
+}
+
+/* ── Job block ────────────────────────────────────── */
+.job {
+  position: relative;
+  margin-bottom: var(--node-gap);
+}
+
+.job:not(:last-child)::after,
+.section:not(:last-of-type) .timeline .job:last-child::after {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--line-gap));
+  top: 0.57rem;
+  bottom: calc(-1 * (var(--node-gap) + 0.57rem));
+  width: var(--timeline-width);
+  background: var(--fg);
+}
+
+.job::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--line-gap) + (var(--timeline-width) / 2) - (var(--dot-size) / 2));
+  top: 0.57rem;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background: var(--fg);
+  transition: transform 0.3s ease;
+}
+
+.job-meta {
+  position: absolute;
+  top: 0.22rem;
+  left: calc(-1 * var(--timeline-indent));
+  width: var(--date-col-width);
+  text-align: right;
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  opacity: 0.55;
+}
+
+.job-company {
+  font-family: var(--font-serif);
+  font-size: var(--text-title);
+  line-height: 1.6rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.15rem;
+}
+
+.job-role {
+  font-size: var(--text-ui);
+  font-weight: 400;
+  opacity: 0.7;
+  margin-bottom: 0.75rem;
+}
+
+.job-body {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--leading-prose);
+  max-width: 66ch;
+}
+
+/* ── Sub-roles ────────────────────────────────────── */
+.sub-roles {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-left: 1rem;
+  border-left: var(--timeline-width) solid var(--accent);
+}
+
+.sub-role-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.cert-date {
+  font-family: var(--font-sans);
+  font-size: var(--text-meta);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  opacity: 0.55;
+  margin-bottom: 0.15rem;
+}
+
+.cert-name {
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.cert-name:not(:last-child) {
+  margin-bottom: 0.4rem;
+}
+
+/* ── Sidebar sections ─────────────────────────────── */
+.sidebar-section {
+  margin-bottom: 2rem;
+}
+
+.sidebar-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--text-label);
+  line-height: 1.12rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.sidebar-section .sidebar-heading {
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.15s ease;
+}
+
+.sidebar-section .sidebar-heading:hover {
+  opacity: 0.65;
+}
+
+.skill-toggle-all {
+  margin-left: auto;
+  font-size: 0.9rem;
+  letter-spacing: normal;
+  text-transform: none;
+  opacity: 0.5;
+  width: 1rem;
+  text-align: center;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+}
+
+.skill-toggle-all:hover {
+  opacity: 1;
+}
+
+/* ── Contact list ─────────────────────────────────── */
+.contact-list {
+  list-style: none;
+  font-size: var(--text-ui);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.contact-label {
+  display: block;
+  font-weight: 600;
+  font-size: var(--text-meta);
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+  margin-bottom: 0.1rem;
+}
+
+/* ── Skill groups ─────────────────────────────────── */
+.skill-group {
+  margin-bottom: 1rem;
+}
+
+.skill-transition {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.skill-list.skill-collapsed {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.skill-list.skill-expanded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-transition {
+    transition: none;
+  }
+}
+
+.skill-group-header {
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.3rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  border-bottom: 1px solid var(--accent);
+  margin-bottom: 0.4rem;
+  transition: opacity 0.15s ease;
+}
+
+.skill-group-header:hover {
+  opacity: 0.65;
+}
+
+.skill-toggle {
+  font-size: 0.9rem;
+  opacity: 0.5;
+  width: 1rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.skill-list {
+  list-style: none;
+  font-size: var(--text-ui);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 0.5rem;
+}
+
+/* Muted on the items, not the list, so the list's expand transition can end at opacity 1 without a jump */
+.skill-list li {
+  opacity: 0.8;
+}
+
+/* ── Animations ───────────────────────────────────── */
+.animate-in {
+  opacity: 0;
+  transform: translateY(33px);
+  transition: opacity 0.33s ease, transform 0.33s ease;
+}
+
+.animate-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.job.visible::before {
+  transform: scale(1.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .job::before {
+    transition: none;
+  }
+}
+
+/* ── Mobile ───────────────────────────────────────── */
+/* screen-scoped: print renders at paper width (A4 ≈ 700px printable),
+   which is under this breakpoint — without the scope, every print
+   came out in the mobile layout. */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+
+  /* No date gutter on narrow screens: the line moves to the left edge and each date
+     sits on its own line above the company name, giving the text the full width */
+  .section {
+    --date-col-width: 0rem;
+    --date-gap: 0.75rem;
+    --line-gap: 1.25rem;
+    /* must be restated here: a var() defined on :root is resolved there, so it ignores the overrides above */
+    --timeline-indent: calc(var(--date-col-width) + var(--date-gap) + var(--line-gap));
+  }
+
+  .job-meta {
+    position: static;
+    width: auto;
+    text-align: left;
+    margin-bottom: 0.15rem;
+  }
+
+  /* Stacked layout: the desktop column gap would pile onto the sidebar's own spacing */
+  .page {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  /* Divider gets 2rem on each side: 1rem padding + the last skill group's 1rem margin above it */
+  .sidebar {
+    position: static;
+    order: -1;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .sidebar-section:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Dates now sit above the company name, so the heading needs less room before them
+     the connector to the first dot shrinks to match */
+  .section-heading {
+    margin-bottom: 1rem;
+  }
+
+  .timeline-connector {
+    height: calc(1rem + 1.13rem);
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-photo {
+    width: 6rem;
+  }
+
+  .hero-contact {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .hero-contact .contact-list {
+    align-items: center;
+  }
+}
+
+/* ── PDF export ───────────────────────────────────── */
+/* Only the generated PDF (scripts/generate-pdf.mjs) uses print media —
+   Ctrl+P is not a supported path. The page size and margins come from
+   the @page rule the script injects; these rules keep the PDF faithful
+   to the on-screen layout. */
+@media print {
+  /* Icons and timeline dots/lines are painted with background-color,
+     which the print renderer would otherwise drop. */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Reveal-on-scroll elements start hidden and are only shown once
+     scrolled into view; the generator never scrolls, so force them all
+     visible or content below the fold would be blank in the PDF. */
+  .animate-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .contact-resume {
+    display: none;
+  }
+}

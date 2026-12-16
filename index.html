@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Johan Klenner - Resume</title>
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <script defer
+    src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
+    integrity="sha384-9Ax3MmS9AClxJyd5/zafcXXjxmwFhZCdsT6HJoJjarvCaAkJlk5QDzjLJm+Wdx5F"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <section class="hero">
+      <img src="assets/headshot.jpeg" alt="Johan Klenner" class="hero-photo animate-in" />
+      <div class="hero-text animate-in">
+        <h1>Johan Klenner</h1>
+        <p class="hero-summary">
+          IT-security specialist focused on detection and response. Technical security advisor for 8+ enterprise tenants in a 24/7 managed SOC, with day-to-day work in Microsoft Sentinel and Defender XDR: log source onboarding, detection development and tuning, incident triage and investigation, and advising customers on security posture and priorities. Strong identity foundation from large-scale IAM/IGA environments, including operating an Omada and MIM platform covering more than 30,000 identities. Skilled at translating risk into clear, actionable direction for both engineers and executives. BSc in Computer and Systems Sciences with a specialization in information security. CISSP Associate.
+        </p>
+      </div>
+      <div class="hero-contact animate-in">
+        <h3 class="sidebar-heading"><span class="icon-badge"><span class="icon-glyph" style="--icon-url: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/person-fill.svg')"></span></span>Contact</h3>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-label">Mail</span>
+            <a href="mailto:ur7d6rtv2@mozmail.com">ur7d6rtv2@mozmail.com</a>
+          </li>
+          <li>
+            <span class="contact-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/johanklenner/" target="_blank" rel="noopener">/in/johanklenner</a>
+          </li>
+          <li class="contact-resume">
+            <span class="contact-label">Resume</span>
+            <a href="assets/johan-klenner-resume.pdf" download="Johan Klenner - Resume.pdf">Download as PDF</a>
+          </li>
+        </ul>
+        <!-- Recolours the ISC2 badge in the hero green: frame, text and circle become green, the ISC2 letters
+             (near-white in the source) black. The green comes from --green, so it follows the stylesheet. -->
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+          <filter id="badge-mono" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0" />
+              <feFuncG type="table" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0" />
+              <feFuncB type="table" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0" />
+            </feComponentTransfer>
+            <feFlood style="flood-color: var(--green)" result="tint" />
+            <feBlend in2="tint" mode="multiply" />
+            <feComposite in2="SourceGraphic" operator="in" />
+          </filter>
+        </svg>
+        <a href="https://www.credly.com/badges/afe12680-e7c2-471b-9a55-94923f70430d/public_url" target="_blank" rel="noopener" class="hero-contact-badge-link">
+          <img src="assets/isc2-badge.png" alt="Associate of ISC2 badge" class="hero-contact-badge" />
+        </a>
+      </div>
+    </section>
+
+    <div class="page">
+    <main class="main">
+      <section class="section">
+        <span class="timeline-connector animate-in"></span>
+        <h2 class="section-heading animate-in"><span class="icon-badge"><span class="icon-glyph" style="--icon-url: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/briefcase-fill.svg')"></span></span>Experience</h2>
+        <div class="timeline">
+
+          <div class="job animate-in">
+            <div class="job-meta">2025-01&nbsp;– Present</div>
+            <div class="job-company">Asurgent</div>
+            <div class="job-role">Technical Security Advisor</div>
+            <div class="job-body">
+              <div class="sub-roles">
+                <div class="sub-role">
+                  <p class="sub-role-title">Scope &amp; Advisory</p>
+                  <p>Primary security advisor for 8+ enterprise customer tenants in a 24/7 managed SOC service. Own the technical security relationship end to end - recurring customer briefings, posture reviews, and prioritised remediation roadmaps for both engineering teams and executive stakeholders.</p>
+                </div>
+                <div class="sub-role">
+                  <p class="sub-role-title">Detection Tuning &amp; Threat Hunting</p>
+                  <p>Alert triage, root-cause analysis and threat hunting. Tuning and development of detection rules, mapping detections and observed activity to MITRE ATT&amp;CK techniques, SOAR playbook maintenance.</p>
+                </div>
+                <div class="sub-role">
+                  <p class="sub-role-title">Log Ingestion &amp; Cost Optimization</p>
+                  <p>Onboarded log sources into Microsoft Sentinel, including forwarder VMs and log forwarding for third-party firewalls, expanding telemetry coverage and improving data quality for detection.</p>
+                </div>
+                <div class="sub-role">
+                  <p class="sub-role-title">Incident Response</p>
+                  <p>Managed and coordinated incident response activities, including investigation, containment, and remediation of security incidents such as credential theft and endpoint compromise. Post-incident reporting and remediation guidance to customer stakeholders.</p>
+                </div>
+                <div class="sub-role">
+                  <p class="sub-role-title">Identity &amp; Endpoint Security</p>
+                  <p>Entra ID conditional access design, identity protection tuning, and Intune/MDE hardening across enterprise tenants.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="job animate-in">
+            <div class="job-meta">2022-09&nbsp;– 2024-12</div>
+            <div class="job-company">Knowit Cybersecurity &amp; Law</div>
+            <div class="job-role">IT Security Specialist / IAM Consultant</div>
+            <div class="job-body">
+              <div class="sub-roles">
+                <div class="sub-role">
+                  <p class="sub-role-title">Administrative Manager &amp; Developer - Large National Non-Profit Organisation</p>
+                  <p>Operated and developed the IGA platform (Omada Identity + Microsoft Identity Manager) for a large national non-profit organisation (30,000+ identities). Developed IAM integrations on a full Microsoft stack (Windows Server, AD, Entra ID, SQL Server, PowerShell).</p>
+                </div>
+                <div class="sub-role">
+                  <p class="sub-role-title">IAM Specialist - Major Transport Authority </p>
+                  <p>Technical implementation of Omada Identity: authorization process design, birthright permission modeling, lifecycle management analysis, and integrations with Active Directory, Entra ID, and Exchange.</p>
+                </div>
+                <div class="sub-role">
+                  <p class="sub-role-title">IT Security Specialist - Government Agency</p>
+                  <p>Security contact in a public-sector software project - security requirements analysis, policy implementation, and security architecture responsibility, aligned to ISO 27000-series, NIST SP 800-53, and best practices.</p>
+                </div>
+                <div class="sub-role">
+                  <p class="sub-role-title">IT Security Specialist - Government Agency</p>
+                  <p>System hardening: endpoint security, firewall configuration, central log management and domain group policy.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="job animate-in">
+            <div class="job-meta">2022-01&nbsp;– 2022-06</div>
+            <div class="job-company">Knowit Cybersecurity &amp; Law</div>
+            <div class="job-role">Cybersecurity Intern &amp; Thesis Student</div>
+            <div class="job-body">
+              <p>Reviewed internal business processes to support ISO 27001 certification and wrote 5+ policy documents for audit readiness. Audited how personal data is stored across internal registers and closed GDPR compliance gaps. Co-designed IAM use cases and processes for 3 clients in the public and energy sectors.</p>
+            </div>
+          </div>
+
+          <div class="job animate-in">
+            <div class="job-meta">2020-04&nbsp;– 2022-03</div>
+            <div class="job-company">OVPN Integritet, Vilfo</div>
+            <div class="job-role">Support Technician</div>
+            <div class="job-body">
+              <p>Network troubleshooting across OpenVPN and WireGuard configurations on Windows, macOS, *nix, OPNsense, and pfSense. Issue replication via VM environments.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <span class="timeline-connector animate-in"></span>
+        <h2 class="section-heading animate-in"><span class="icon-badge"><span class="icon-glyph" style="--icon-url: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/mortarboard-fill.svg')"></span></span>Education</h2>
+        <div class="timeline">
+          <div class="job animate-in">
+            <div class="job-meta">2019 – 2022</div>
+            <div class="job-company">Stockholm University</div>
+            <div class="job-role">Bachelor of Science - BS, Computer and Systems Sciences</div>
+            <div class="job-body">
+              <div class="sub-roles">
+                <div class="sub-role">
+                  <p class="sub-role-title">Bachelor's Thesis</p>
+                  <p>Emerging information security challenges in augmented reality: Correspondence to the best practices of ISO 27002:2022</p>
+                </div>
+                <div class="sub-role">
+                  <p class="sub-role-title">Project Management</p>
+                  <p>Served as Scrum Master for a software development project integrating City of Stockholm open data.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <span class="timeline-connector animate-in"></span>
+        <h2 class="section-heading animate-in"><span class="icon-badge"><span class="icon-glyph" style="--icon-url: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/check-circle-fill.svg')"></span></span>Courses &amp; Certifications</h2>
+        <div class="timeline">
+
+          <div class="job animate-in">
+            <div class="job-meta">2025</div>
+            <div class="job-company">Microsoft</div>
+            <div class="job-body">
+              <div class="sub-roles">
+                <div class="sub-role">
+                  <div class="cert-date">2025-03</div>
+                  <p class="cert-name">
+                    <a href="https://learn.microsoft.com/api/credentials/share/en-us/klenner/A182AFC15AA2BA66" target="_blank" rel="noopener">
+                      SC-200: Microsoft Security Operations Analyst
+                    </a>
+                  </p>
+                </div>
+                <div class="sub-role">
+                  <div class="cert-date">2025-01</div>
+                  <p class="cert-name">
+                    <a href="https://learn.microsoft.com/en-us/users/klenner/credentials/a48f1c7a2ba36e06" target="_blank" rel="noopener">
+                      SC-900: Security, Compliance, and Identity Fundamentals
+                    </a>
+                  </p>
+                  <p class="cert-name">
+                    <a href="https://learn.microsoft.com/en-us/users/klenner/credentials/f7f0d4a424bcbac5" target="_blank" rel="noopener">
+                      AZ-900: Azure Fundamentals
+                    </a>
+                  </p>
+                  <p class="cert-name">
+                    <a href="https://learn.microsoft.com/en-us/users/klenner/credentials/51e93ba6bc4df355" target="_blank" rel="noopener">
+                      MS-900: Microsoft 365 Fundamentals
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="job animate-in">
+            <div class="job-meta">2023-04</div>
+            <div class="job-company">ISC2</div>
+            <div class="job-role">
+              <a href="https://www.credly.com/badges/afe12680-e7c2-471b-9a55-94923f70430d/public_url" target="_blank" rel="noopener">
+                Associate of ISC2, CISSP
+              </a>
+            </div>
+          </div>
+
+          <div class="job animate-in">
+            <div class="job-meta">2022-09</div>
+            <div class="job-company">Omada</div>
+            <div class="job-role">
+              <p>Identity Foundation Training, FND100</p>
+              <p>Identity Workflows Configuration, CFG210</p>
+            </div>
+          </div>
+
+          <div class="job animate-in">
+            <div class="job-meta">2022-08</div>
+            <div class="job-company">Knowit / MSB</div>
+            <div class="job-role">Swedish Civil Contingencies Agency methodology for information security</div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+    <aside class="sidebar animate-in">
+      <div class="sidebar-section" x-data="skills">
+        <h3 class="sidebar-heading" @click="toggleAll()"><span class="icon-badge"><span class="icon-glyph" style="--icon-url: url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/clipboard-data-fill.svg')"></span></span>Highlighted Skills<span class="skill-toggle-all" x-text="anyOpen ? '−' : '+'"></span></h3>
+
+        <div class="skill-group">
+          <div class="skill-group-header" @click="groups.cso = !groups.cso">
+            Cloud Security Operations
+            <span class="skill-toggle" x-text="groups.cso ? '−' : '+'"></span>
+          </div>
+          <ul class="skill-list" x-bind="list('cso')">
+            <li>Microsoft Sentinel, Defender XDR, Defender for Endpoint</li>
+            <li>Log Ingestion, Forwarding &amp; Data Collection Rules</li>
+            <li>Detection Engineering, Rule Tuning &amp; Threat Hunting</li>
+            <li>Incident Response &amp; Root-Cause Analysis</li>
+            <li>MITRE ATT&amp;CK</li>
+            <li>SIEM / SOAR / EDR</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-header" @click="groups.prog = !groups.prog">
+            Query, Scripting &amp; Automation
+            <span class="skill-toggle" x-text="groups.prog ? '−' : '+'"></span>
+          </div>
+          <ul class="skill-list" x-bind="list('prog')">
+            <li>KQL (Kusto Query Language)</li>
+            <li>PowerShell</li>
+            <li>SOAR / Logic Apps playbooks</li>
+            <li>Prompt Engineering &amp; AI-assisted tooling development</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-header" @click="groups.iam = !groups.iam">
+            Identity &amp; Access Management
+            <span class="skill-toggle" x-text="groups.iam ? '−' : '+'"></span>
+          </div>
+          <ul class="skill-list" x-bind="list('iam')">
+            <li>Microsoft Entra ID (Conditional Access, Identity Protection)</li>
+            <li>Active Directory / AD DS</li>
+            <li>Identity Governance &amp; Administration</li>
+            <li>Omada Identity Suite</li>
+            <li>ADFS / SSO</li>
+            <li>MIM, Lithnet Autosync</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-header" @click="groups.net = !groups.net">
+            Networking
+            <span class="skill-toggle" x-text="groups.net ? '−' : '+'"></span>
+          </div>
+          <ul class="skill-list" x-bind="list('net')">
+            <li>OPNsense / pfSense</li>
+            <li>OpenVPN / WireGuard</li>
+            <li>Firewall Log Forwarding &amp; Network Telemetry</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-header" @click="groups.infra = !groups.infra">
+            Endpoints, Servers &amp; Infra
+            <span class="skill-toggle" x-text="groups.infra ? '−' : '+'"></span>
+          </div>
+          <ul class="skill-list" x-bind="list('infra')">
+            <li>Microsoft Azure (Log Analytics, Azure Monitor, RBAC)</li>
+            <li>Microsoft Intune endpoint management</li>
+            <li>Windows Server administration</li>
+            <li>Proxmox virtualization</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-header" @click="groups.sec = !groups.sec">
+            Security &amp; Compliance
+            <span class="skill-toggle" x-text="groups.sec ? '−' : '+'"></span>
+          </div>
+          <ul class="skill-list" x-bind="list('sec')">
+            <li>Security Hardening (GPO)</li>
+            <li>ISO 27001 &amp; 27002</li>
+            <li>NIST SP 800-53</li>
+            <li>GDPR</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+    </div>
+  </div>
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px 120px 0px' });
+
+    // Start revealing only once the web fonts are in (max 1.5s), so text never visibly swaps font or reflows
+    Promise.race([
+      Promise.all([document.fonts.load('1em Inter'), document.fonts.load('1em Newsreader')]),
+      new Promise((r) => setTimeout(r, 1500)),
+    ]).finally(() => {
+      document.querySelectorAll('.animate-in').forEach((el, i) => {
+        if (el.closest('main')) el.style.transitionDelay = `${i * 0.03}s`;
+        observer.observe(el);
+      });
+
+      // Halftone print-in for the headshot (see .printing in style.css)
+      const photo = document.querySelector('.hero-photo');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        photo.classList.add('printing');
+        photo.addEventListener('animationend', () => photo.classList.remove('printing'), { once: true });
+      }
+    });
+
+    document.addEventListener('alpine:init', () => {
+      Alpine.data('skills', () => ({
+        groups: { cso: true, prog: true, iam: true, net: true, infra: true, sec: true },
+        get anyOpen() { return Object.values(this.groups).some(Boolean); },
+        toggleAll() { const target = !this.anyOpen; for (const k in this.groups) this.groups[k] = target; },
+        // Shared show/transition bindings for each skill list, keyed by its group
+        list(k) {
+          return {
+            'x-show'() { return this.groups[k]; },
+            'x-transition:enter': 'skill-transition',
+            'x-transition:enter-start': 'skill-collapsed',
+            'x-transition:enter-end': 'skill-expanded',
+            'x-transition:leave': 'skill-transition',
+            'x-transition:leave-start': 'skill-expanded',
+            'x-transition:leave-end': 'skill-collapsed',
+          };
+        },
+      }));
+    });
+  </script>
+</body>
+</html>

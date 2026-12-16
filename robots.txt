@@ -1,0 +1,18 @@
+# General crawlers
+User-agent: *
+Disallow: /
+
+# OpenAI
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic
+User-agent: ClaudeBot
+Disallow: /
+
+# Perplexity
+User-agent: PerplexityBot
+Disallow: /
